@@ -1,0 +1,40 @@
+# Exempel på automationer med Duco Plus-tjänsterna
+
+# 1. Boost i 30 min när någon duschar (fuktsensor i badrummet)
+- alias: Ventilation – boost vid hög fukt
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.badrum_luftfuktighet   # byt mot din sensor
+      above: 75
+  actions:
+    - action: duco_plus.set_level
+      data:
+        level: high
+        minutes: 30
+
+# 2. Borta-läge när alla lämnat hemmet, automatik när någon kommer
+- alias: Ventilation – borta
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+  actions:
+    - action: duco_plus.set_level
+      data: {level: away}
+- alias: Ventilation – hemma
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      above: 0
+  actions:
+    - action: duco_plus.set_level
+      data: {level: auto}
+
+# 3. Avbryt pågående boost
+- alias: Ventilation – avbryt boost
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.gaster_gatt
+      to: "on"
+  actions:
+    - action: duco_plus.cancel_boost

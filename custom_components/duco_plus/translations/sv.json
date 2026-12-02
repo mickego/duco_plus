@@ -1,0 +1,212 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Duco ventilationsaggregat",
+        "description": "Ange IP-adress eller värdnamn till Duco Connectivity Board (Wi-Fi eller Ethernet).",
+        "data": {
+          "host": "Värd"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Duco hittad",
+        "description": "Lägga till {name} på {host}?"
+      },
+      "reconfigure": {
+        "title": "Ändra adress",
+        "data": {
+          "host": "Värd"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte nå aggregatet.",
+      "not_supported": "Det här ser inte ut som ett Duco Connectivity Board som stöds (API 2.1+)."
+    },
+    "abort": {
+      "already_configured": "Aggregatet är redan tillagt.",
+      "cannot_connect": "Kunde inte nå aggregatet.",
+      "wrong_device": "Adressen tillhör en annan enhet.",
+      "reconfigure_successful": "Adressen är uppdaterad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Inställningar för Duco Plus",
+        "data": {
+          "scan_interval": "Uppdateringsintervall (sekunder)",
+          "filter_warn_days": "Varna när filtret har så här många dagar kvar",
+          "boost_minutes": "Standardlängd för boost (minuter)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "fan": {
+      "ventilation": {
+        "name": "Ventilation"
+      }
+    },
+    "select": {
+      "ventilation_state": {
+        "name": "Ventilationsläge"
+      }
+    },
+    "switch": {
+      "identify": {
+        "name": "Identifiera"
+      }
+    },
+    "button": {
+      "auto": {
+        "name": "Automatik"
+      },
+      "boost": {
+        "name": "Boost"
+      },
+      "cancel_boost": {
+        "name": "Avsluta boost"
+      }
+    },
+    "binary_sensor": {
+      "filter_due": {
+        "name": "Filterbyte behövs"
+      }
+    },
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Uteluft"
+      },
+      "supply_temperature": {
+        "name": "Tilluft"
+      },
+      "extract_temperature": {
+        "name": "Frånluft"
+      },
+      "exhaust_temperature": {
+        "name": "Avluft"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Värmeåtervinning"
+      },
+      "flow_level": {
+        "name": "Målflöde"
+      },
+      "ventilation_state": {
+        "name": "Ventilationsläge"
+      },
+      "state_remaining": {
+        "name": "Tid kvar i läget"
+      },
+      "state_end": {
+        "name": "Läget slutar"
+      },
+      "boost_end": {
+        "name": "Boost slutar"
+      },
+      "filter_remaining": {
+        "name": "Filtertid kvar"
+      },
+      "writes_remaining": {
+        "name": "Skrivningar kvar idag"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi-signal"
+      },
+      "co2": {
+        "name": "CO₂"
+      },
+      "iaq_co2": {
+        "name": "CO₂-luftkvalitetsindex"
+      },
+      "humidity": {
+        "name": "Luftfuktighet"
+      },
+      "iaq_rh": {
+        "name": "Fuktighetsindex"
+      },
+      "room_temperature": {
+        "name": "Temperatur"
+      }
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "auto": "Automatik",
+        "away": "Borta (tomt)",
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög"
+      }
+    }
+  },
+  "services": {
+    "set_level": {
+      "name": "Ställ in ventilationsnivå",
+      "description": "Automatik, borta, låg, medel eller hög. Med minuter går aggregatet tillbaka till automatik efteråt.",
+      "fields": {
+        "level": {
+          "name": "Nivå",
+          "description": "auto, away, low, medium eller high."
+        },
+        "minutes": {
+          "name": "Minuter",
+          "description": "Håll nivån så här länge och gå sedan tillbaka till automatik."
+        },
+        "config_entry_id": {
+          "name": "Aggregat",
+          "description": "Behövs bara om du har fler än ett."
+        },
+        "node_id": {
+          "name": "Nod",
+          "description": "Standard är huvudaggregatet."
+        }
+      }
+    },
+    "set_state": {
+      "name": "Ställ in råtillstånd",
+      "description": "Ange en Duco-tillståndskod, t.ex. AUTO, MAN2, CNT1.",
+      "fields": {
+        "state": {
+          "name": "Tillstånd",
+          "description": "Tillståndskod som noden erbjuder."
+        },
+        "config_entry_id": {
+          "name": "Aggregat",
+          "description": "Behövs bara om du har fler än ett."
+        },
+        "node_id": {
+          "name": "Nod",
+          "description": "Standard är huvudaggregatet."
+        }
+      }
+    },
+    "cancel_boost": {
+      "name": "Avbryt boost",
+      "description": "Avsluta en pågående tidsstyrd boost och gå tillbaka till automatik.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Aggregat",
+          "description": "Behövs bara om du har fler än ett."
+        },
+        "node_id": {
+          "name": "Nod",
+          "description": "Standard är huvudaggregatet."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Uppdatera",
+      "description": "Läs av aggregatet nu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Aggregat",
+          "description": "Behövs bara om du har fler än ett."
+        }
+      }
+    }
+  }
+}

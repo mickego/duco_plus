@@ -1,0 +1,45 @@
+set_level:
+  fields:
+    level:
+      required: true
+      example: high
+      selector:
+        select:
+          translation_key: level
+          options: [auto, away, low, medium, high]
+    minutes:
+      required: false
+      example: 30
+      selector:
+        number: {min: 1, max: 1440, unit_of_measurement: min, mode: box}
+    config_entry_id:
+      required: false
+      selector: {config_entry: {integration: duco_plus}}
+    node_id:
+      required: false
+      selector: {number: {min: 1, max: 999, mode: box}}
+set_state:
+  fields:
+    state:
+      required: true
+      example: MAN2
+      selector: {text: {}}
+    config_entry_id:
+      required: false
+      selector: {config_entry: {integration: duco_plus}}
+    node_id:
+      required: false
+      selector: {number: {min: 1, max: 999, mode: box}}
+cancel_boost:
+  fields:
+    config_entry_id:
+      required: false
+      selector: {config_entry: {integration: duco_plus}}
+    node_id:
+      required: false
+      selector: {number: {min: 1, max: 999, mode: box}}
+refresh:
+  fields:
+    config_entry_id:
+      required: false
+      selector: {config_entry: {integration: duco_plus}}

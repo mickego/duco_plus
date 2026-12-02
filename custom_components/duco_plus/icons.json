@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "fan": {"ventilation": {"default": "mdi:hvac"}},
+    "select": {"ventilation_state": {"default": "mdi:fan-speed-2"}},
+    "sensor": {
+      "outdoor_temperature": {"default": "mdi:home-thermometer-outline"},
+      "supply_temperature": {"default": "mdi:arrow-right-bold"},
+      "extract_temperature": {"default": "mdi:arrow-left-bold"},
+      "exhaust_temperature": {"default": "mdi:weather-windy"},
+      "heat_recovery_efficiency": {"default": "mdi:heat-wave"},
+      "flow_level": {"default": "mdi:fan"},
+      "ventilation_state": {"default": "mdi:state-machine"},
+      "state_remaining": {"default": "mdi:timer-sand"},
+      "state_end": {"default": "mdi:timer-outline"},
+      "boost_end": {"default": "mdi:fan-clock"},
+      "filter_remaining": {"default": "mdi:air-filter"},
+      "writes_remaining": {"default": "mdi:pencil-lock-outline"},
+      "co2": {"default": "mdi:molecule-co2"}
+    },
+    "binary_sensor": {"filter_due": {"default": "mdi:air-filter"}}
+  },
+  "services": {
+    "set_level": {"service": "mdi:fan-speed-3"},
+    "set_state": {"service": "mdi:state-machine"},
+    "cancel_boost": {"service": "mdi:fan-off"},
+    "refresh": {"service": "mdi:refresh"}
+  }
+}

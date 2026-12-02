@@ -1,0 +1,212 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Duco ventilation box",
+        "description": "Enter the IP address or host name of the Duco Connectivity Board (Wi-Fi or Ethernet).",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Duco found",
+        "description": "Add {name} at {host}?"
+      },
+      "reconfigure": {
+        "title": "Change address",
+        "data": {
+          "host": "Host"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the box.",
+      "not_supported": "This does not look like a supported Duco Connectivity Board (API 2.1+)."
+    },
+    "abort": {
+      "already_configured": "This box is already set up.",
+      "cannot_connect": "Could not reach the box.",
+      "wrong_device": "That address belongs to a different device.",
+      "reconfigure_successful": "Address updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Duco Plus settings",
+        "data": {
+          "scan_interval": "Poll interval (seconds)",
+          "filter_warn_days": "Warn when filter has this many days left",
+          "boost_minutes": "Default boost length (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "fan": {
+      "ventilation": {
+        "name": "Ventilation"
+      }
+    },
+    "select": {
+      "ventilation_state": {
+        "name": "Ventilation state"
+      }
+    },
+    "switch": {
+      "identify": {
+        "name": "Identify"
+      }
+    },
+    "button": {
+      "auto": {
+        "name": "Automatic"
+      },
+      "boost": {
+        "name": "Boost"
+      },
+      "cancel_boost": {
+        "name": "End boost"
+      }
+    },
+    "binary_sensor": {
+      "filter_due": {
+        "name": "Filter change due"
+      }
+    },
+    "sensor": {
+      "outdoor_temperature": {
+        "name": "Outdoor air temperature"
+      },
+      "supply_temperature": {
+        "name": "Supply air temperature"
+      },
+      "extract_temperature": {
+        "name": "Extract air temperature"
+      },
+      "exhaust_temperature": {
+        "name": "Exhaust air temperature"
+      },
+      "heat_recovery_efficiency": {
+        "name": "Heat recovery efficiency"
+      },
+      "flow_level": {
+        "name": "Target flow level"
+      },
+      "ventilation_state": {
+        "name": "Ventilation state"
+      },
+      "state_remaining": {
+        "name": "State time remaining"
+      },
+      "state_end": {
+        "name": "State ends"
+      },
+      "boost_end": {
+        "name": "Boost ends"
+      },
+      "filter_remaining": {
+        "name": "Filter time remaining"
+      },
+      "writes_remaining": {
+        "name": "Writes remaining today"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "co2": {
+        "name": "CO₂"
+      },
+      "iaq_co2": {
+        "name": "CO₂ air quality index"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "iaq_rh": {
+        "name": "Humidity air quality index"
+      },
+      "room_temperature": {
+        "name": "Temperature"
+      }
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "auto": "Automatic",
+        "away": "Away (empty)",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    }
+  },
+  "services": {
+    "set_level": {
+      "name": "Set ventilation level",
+      "description": "Set automatic, away, low, medium or high. With minutes, the box returns to automatic afterwards.",
+      "fields": {
+        "level": {
+          "name": "Level",
+          "description": "auto, away, low, medium or high."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Hold the level for this long, then return to automatic."
+        },
+        "config_entry_id": {
+          "name": "Box",
+          "description": "Only needed with more than one box."
+        },
+        "node_id": {
+          "name": "Node",
+          "description": "Defaults to the main box."
+        }
+      }
+    },
+    "set_state": {
+      "name": "Set raw state",
+      "description": "Set a raw Duco state code, e.g. AUTO, MAN2, CNT1.",
+      "fields": {
+        "state": {
+          "name": "State",
+          "description": "State code offered by the node."
+        },
+        "config_entry_id": {
+          "name": "Box",
+          "description": "Only needed with more than one box."
+        },
+        "node_id": {
+          "name": "Node",
+          "description": "Defaults to the main box."
+        }
+      }
+    },
+    "cancel_boost": {
+      "name": "Cancel boost",
+      "description": "End a running timed boost and return to automatic.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Box",
+          "description": "Only needed with more than one box."
+        },
+        "node_id": {
+          "name": "Node",
+          "description": "Defaults to the main box."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Poll the box now.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Box",
+          "description": "Only needed with more than one box."
+        }
+      }
+    }
+  }
+}

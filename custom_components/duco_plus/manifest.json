@@ -1,0 +1,26 @@
+{
+  "domain": "duco_plus",
+  "name": "Duco Plus",
+  "after_dependencies": ["zeroconf", "dhcp"],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
+  "dhcp": [
+    {
+      "hostname": "duco_[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]"
+    }
+  ],
+  "documentation": "https://github.com/mickego/duco_plus",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mickego/duco_plus/issues",
+  "loggers": ["duco_connectivity"],
+  "requirements": ["python-duco-connectivity==0.18.0"],
+  "version": "1.0.0",
+  "zeroconf": [
+    {
+      "name": "duco [[][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][]].*",
+      "type": "_http._tcp.local."
+    }
+  ]
+}

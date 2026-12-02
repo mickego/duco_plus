@@ -1,0 +1,36 @@
+# Färdig dashboard för Duco Plus.
+# Skapa en ny dashboard (Inställningar > Dashboards > Lägg till), öppna den,
+# tre-punktsmenyn > "Redigera" > tre-punktsmenyn > "Rå konfigurationseditor"
+# och klistra in allt här. Korten behöver inga entitets-ID:n.
+title: Ventilation
+views:
+  - title: Ventilation
+    path: ventilation
+    icon: mdi:hvac
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:duco-plus-control-card
+            boost_minutes: [15, 30, 60, 120]
+          - type: custom:duco-plus-filter-card
+            total_days: 180
+      - type: grid
+        cards:
+          - type: custom:duco-plus-status-card
+          - type: custom:duco-plus-air-card
+      - type: grid
+        cards:
+          - type: custom:duco-plus-climate-card
+          - type: custom:duco-plus-rooms-card
+
+  # Tablet / väggpanel: stora knappar, en kolumn
+  - title: Surfplatta
+    path: surfplatta
+    icon: mdi:tablet-dashboard
+    panel: false
+    cards:
+      - type: custom:duco-plus-mini-card
+        title: Ventilation
+      - type: custom:duco-plus-status-card

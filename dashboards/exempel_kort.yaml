@@ -1,0 +1,26 @@
+# Alla kort och deras alternativ (samtliga är valfria).
+# Lägg in i valfri dashboard, t.ex. via "Lägg till kort" > "Manuell".
+
+# Huvudkort: snurrande fläkt, knappar för Automatik/Låg/Medel/Hög, tidsstyrd boost
+type: custom:duco-plus-control-card
+title: Ventilation          # rubrik
+language: auto              # auto | sv | en
+boost_minutes: [15, 30, 60, 120]
+show_boost: true            # false döljer boostknapparna
+show_away: true             # visa "Borta" om aggregatet erbjuder läget
+size: 160                   # fläktens storlek i pixlar
+# entry_id: abc123          # bara om du har fler än ett aggregat
+
+---
+type: custom:duco-plus-mini-card      # liten tile för surfplatta/TV
+---
+type: custom:duco-plus-status-card    # chips: läge, flöde, filter, CO₂, Wi-Fi, problem
+---
+type: custom:duco-plus-air-card       # CO₂ och fukt per rum med färgskala
+---
+type: custom:duco-plus-climate-card   # luftväg med temperaturer och verkningsgrad
+---
+type: custom:duco-plus-filter-card    # dagar kvar på filtret
+total_days: 180                       # längden som stapeln räknas mot
+---
+type: custom:duco-plus-rooms-card     # don/rum med eget läge
